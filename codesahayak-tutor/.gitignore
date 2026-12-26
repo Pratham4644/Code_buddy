@@ -1,9 +1,51 @@
+# Dependencies
 node_modules/
 backend/.venv/
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
 backend/.env
-backend/__pycache__/
-shared-ui/__pycache__/
+backend/.env.*
+!backend/.env.example
+
+# Build and generated output
+dist/
+build/
+out/
+chrome-extension/dist/
 shared-ui/tutor.js
 shared-ui/tutor.css
 shared-ui/tutor.js.map
 *.vsix
+
+# Logs and runtime data
+*.log
+logs/
+*.pid
+*.seed
+*.sqlite
+*.sqlite3
+*.db
+
+# Editor and OS files
+.vscode/
+.idea/
+*.code-workspace
+.DS_Store
+Thumbs.db
+Desktop.ini
