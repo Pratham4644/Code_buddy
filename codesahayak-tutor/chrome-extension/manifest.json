@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "CodeSahayak – 3D AI Tutor",
+  "version": "0.1.0",
+  "description": "A 3D AI coding tutor that sees the page, your screen and webcam, listens to you and speaks Marathi/Hindi/English.",
+  "action": { "default_title": "Open CodeSahayak tutor" },
+  "side_panel": { "default_path": "sidepanel.html" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["sidePanel", "storage", "scripting", "activeTab", "tabs", "contextMenus"],
+  "host_permissions": ["<all_urls>"],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Open CodeSahayak"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "codesahayak-tutor",
+  "displayName": "CodeSahayak – 3D AI Tutor",
+  "description": "A 3D AI coding tutor that sees your code, screen and webcam, listens to you and speaks Marathi/Hindi/English.",
+  "version": "0.1.0",
+  "publisher": "prathamesh",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Pratham4644/codesahayak-tutor" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Education", "AI"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        { "id": "codesahayak", "title": "CodeSahayak", "icon": "media/icon.svg" }
+      ]
+    },
+    "views": {
+      "codesahayak": [
+        { "type": "webview", "id": "codesahayak.tutor", "name": "Tutor" }
+      ]
+    },
+    "commands": [
+      { "command": "codesahayak.open", "title": "CodeSahayak: Open Tutor" },
+      { "command": "codesahayak.explainSelection", "title": "CodeSahayak: Explain Selected Code" },
+      { "command": "codesahayak.explainErrors", "title": "CodeSahayak: Why Is This Error Happening?" },
+      { "command": "codesahayak.startBackend", "title": "CodeSahayak: Start Backend" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "codesahayak.explainSelection", "when": "editorHasSelection", "group": "codesahayak@1" },
+        { "command": "codesahayak.explainErrors", "group": "codesahayak@2" }
+      ]
+    },
+    "keybindings": [
+      { "command": "codesahayak.explainSelection", "key": "ctrl+alt+e", "when": "editorTextFocus" }
+    ],
+    "configuration": {
+      "title": "CodeSahayak",
+      "properties": {
+        "codesahayak.backendPath": {
+          "type": "string",
+          "default": "",
+          "description": "Folder of the CodeSahayak Python backend (contains start.ps1). Used by 'CodeSahayak: Start Backend'."
+        }
+      }
+    }
+  }
+}

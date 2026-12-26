@@ -1,0 +1,9 @@
+node_modules/
+backend/.venv/
+backend/.env
+backend/__pycache__/
+shared-ui/__pycache__/
+shared-ui/tutor.js
+shared-ui/tutor.css
+shared-ui/tutor.js.map
+*.vsix
